@@ -94,14 +94,25 @@ tfoot td{font-weight:700}
 #splash .sl{font-size:15px;font-weight:600;color:#007a4e;margin-top:8px}
 @keyframes spW{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:no-preference){.sheet{animation:up .22s ease-out}@keyframes up{from{transform:translateY(30px);opacity:.6}}}
+
+.nav{min-height:70px}.nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;padding:6px 1px 4px;box-shadow:none!important}
+.nav .pl{width:48px;height:30px;border-radius:15px;display:grid;place-items:center}.nav .pl svg{width:24px;height:24px}
+.nav button.on .pl{background:light-dark(#d8f3e6,#0d3a29)}.nav button.on{color:var(--emi)}
+.fab{width:62px;height:62px;border-radius:20px;font-size:0;display:grid;place-items:center}.fab svg{width:30px;height:30px}
+.tl{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.tl button{border:0;border-radius:16px;padding:12px 4px;font-weight:700;font-size:14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}
+.tl svg{width:30px;height:30px}
+.tl .i{background:light-dark(#d8f3e6,#0d3a29);color:var(--emi)}.tl .o{background:light-dark(#ffe1e1,#3d1616);color:light-dark(#c62828,#ff8a8a)}.tl .m{background:light-dark(#e0ecff,#14284d);color:light-dark(#1d5fd1,#8ab4ff)}
+.ti{display:flex;align-items:center;gap:12px}.ci{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none}.ci svg{width:24px;height:24px}
+.c-in{background:light-dark(#d8f3e6,#0d3a29);color:var(--emi)}.c-food{background:light-dark(#fff0d6,#3d2a08);color:#d17a00}.c-go{background:light-dark(#e0ecff,#14284d);color:light-dark(#1d5fd1,#8ab4ff)}.c-med{background:light-dark(#ffe1e1,#3d1616);color:light-dark(#c62828,#ff8a8a)}.c-oth{background:light-dark(#eef0ef,#1c2a24);color:var(--mut)}.c-mv{background:light-dark(#ece4ff,#2a1d4d);color:light-dark(#6a3fd1,#b79cff)}
 </style></head><body>
 <div id="splash" aria-hidden="true"><div class="sp"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="23" fill="#00a86b"/><rect x="17" y="19" width="30" height="30" rx="3.5" fill="#fff"/><rect x="50.5" y="19" width="30" height="30" rx="3.5" fill="#fff"/><rect x="17" y="52.5" width="30" height="30" rx="3.5" fill="#fff"/><rect x="50.5" y="52.5" width="30" height="30" rx="3.5" fill="#ffd6e0"/><circle cx="65" cy="67" r="9" fill="#f7c430"/></svg><div class="wm">فلوسي<div class="sl">فلوسك في إيدك</div></div></div></div>
 <header class="top"><div class="in"><div class="brand"><span class="bn"><svg class="bl" viewBox="0 0 100 100"><rect width="100" height="100" rx="23" fill="#fff"/><circle cx="50" cy="50" r="26" fill="#f7c430"/></svg>فلوسي</span><span id="hdate"></span></div><div id="hero"></div></div></header>
 <main class="wrap" id="main"></main>
 <nav class="nav" id="nav">
-<button data-v="home" class="on">الرئيسية</button><button data-v="list">العمليات</button><button data-v="report">التقرير</button><button data-v="bills">التزامات</button><button data-v="settings">الإعدادات</button><button data-v="admin">المشتركين</button>
+<button data-v="home" class="on"><span class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg></span>الرئيسية</button><button data-v="list"><span class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></span>العمليات</button><button data-v="report"><span class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>التقرير</button><button data-v="bills"><span class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></span>التزامات</button><button data-v="settings"><span class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></span>الإعدادات</button><button data-v="admin"><span class="pl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 4a3.5 3.5 0 0 1 0 7M22 21c0-3-1.5-4.8-4-5.5"/></svg></span>المشتركين</button>
 </nav>
-<button class="fab" id="fab" aria-label="عملية جديدة">+</button>
+<button class="fab" id="fab" aria-label="عملية جديدة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
 <div class="sbg" id="sbg"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast"><span id="tmsg"></span><button id="tundo" hidden>تراجع</button></div>
 <script>
@@ -194,6 +205,8 @@ function debtTot(){let lee=0,alaya=0;for(const d of openDebts()){const r=remOf(d
 /* ---- ui helpers ---- */
 function toast(msg,undo){$('#tmsg').textContent=msg;undoFn=undo||null;$('#tundo').hidden=!undo;$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),undo?6000:2600)}
 const coLabel=t=>t.co===PER?'مصاريف شخصية'+(t.cat?' · '+t.cat:''):t.co===OPEN?'رصيد / مش دخل':(t.co||'');
+const FOOD=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v8a3 3 0 0 0 3 3v7M9 3v6M12 3v8a3 3 0 0 1-3 3M18 3c-2 2-3 5-3 8h3v10"/></svg>`,GO=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16V8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v8M3 16h18v3H3zM7 19v2M17 19v2M8 12h.01M16 12h.01"/></svg>`,INN=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>`,MED=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/></svg>`,OTH=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>`,MV=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h12l-3-3M17 17H5l3 3"/></svg>`;
+function txIc(t,title){let c='c-oth',v=OTH;const x=String(title);if(t.type==='in'){c='c-in';v=INN}else if(t.type==='move'){c='c-mv';v=MV}else if(/أكل|شرب|اكل/.test(x)){c='c-food';v=FOOD}else if(/مواصلات/.test(x)){c='c-go';v=GO}else if(/علاج/.test(x)){c='c-med';v=MED}return `<i class="ci ${c}">${v}</i>`}
 function txRow(t){let sign='',cls='',title,sub;
  if(t.type==='in'){sign='+';cls='pos';title=coLabel(t)||'دخل';sub=SAFES[t.safe]+' · '+lName(t.loc)}
  else if(t.type==='out'){sign='−';cls='neg';title=coLabel(t)||'طالع';sub=t.loc==='credit'?'الكريدت':SAFES[t.safe]+' · '+lName(t.loc)}
@@ -201,7 +214,7 @@ function txRow(t){let sign='',cls='',title,sub;
  if(t.debtId)sub+=isLoanTx(t)?' · سلفة (مش داخلة في الربح)':' · '+(t.type==='in'?'تحصيل':'سداد')+' دين';
  const extra=[t.party,t.note].filter(Boolean).join(' · ');
  const amt=t.type==='move'&&isG(t.loc)!==isG(t.tloc)?am(t.amt,t.loc)+' ← '+am(t.tamt,t.tloc):sign+am(t.amt,t.loc);
- return `<button class="tx" data-tx="${esc(t.id)}"><span><span class="t">${esc(title)}</span><br><span class="s">${esc(sub)}${extra?' · '+esc(extra):''}</span></span><span><span class="a ${cls}">${esc(amt)}</span><br><span class="s">${esc(t.date)}</span></span></button>`}
+ return `<button class="tx" data-tx="${esc(t.id)}"><span class="ti">${txIc(t,title)}<span><span class="t">${esc(title)}</span><br><span class="s">${esc(sub)}${extra?' · '+esc(extra):''}</span></span></span><span><span class="a ${cls}">${esc(amt)}</span><br><span class="s">${esc(t.date)}</span></span></button>`}
 const sorted=()=>[...S.txs].sort((a,b)=>String(b.date).localeCompare(String(a.date))||(b.at||0)-(a.at||0));
 
 function hero(){const st=stats(month),{b,cr}=agg(),c=safeTot(b,'cur'),m=safeTot(b,'main'),dt=debtTot();
@@ -233,8 +246,8 @@ function billAlertsHTML(){const al=billAlerts(),t=today();
  <div class="row"><button class="btn pri" data-bill="${esc(x.b.id)}" data-k="${esc(x.key)}">سدّد</button><button class="btn" data-bsnz="${esc(x.b.id)}" data-k="${esc(x.key)}">فكّرني بكرة</button><button class="btn" data-bdis="${esc(x.b.id)}" data-k="${esc(x.key)}">تجاهل</button></div></div>`).join('')}
 function vHome(){const{cr}=agg();const rec=sorted().slice(0,8);
  return `${billAlertsHTML()}
- <div class="g2"><button class="btn em big" data-a="new" data-t="in">+ فلوس دخلت</button><button class="btn pri big" data-a="new" data-t="out">− فلوس طلعت</button></div>
- <div class="row" style="margin-top:10px"><button class="btn wide" data-a="paste">لصق رسالة</button><button class="btn wide" data-a="new" data-t="move">تحويل بين الخزن</button></div>
+ <div class="tl"><button class="i" data-a="new" data-t="in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>فلوس دخلت</button><button class="o" data-a="new" data-t="out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>فلوس طلعت</button><button class="m" data-a="new" data-t="move"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h12l-3-3M17 17H5l3 3"/></svg>تحويل</button></div>
+ <div class="row" style="margin-top:10px"><button class="btn wide" data-a="paste">لصق رسالة</button></div>
  <h2>فلوسك</h2><div class="wals">${safeCard('cur')}</div>
  <div class="wals">${debtBlock('lee')}${debtBlock('alaya')}</div>
  <div class="credit"><div><div>الكريدت: المبلغ اللي عليك</div><div class="n">${fmt(Math.max(cr,0))} ج</div></div><button class="btn pri" data-a="new" data-t="pay">سدّد</button></div>
