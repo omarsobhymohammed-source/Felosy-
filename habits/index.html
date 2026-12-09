@@ -8,6 +8,7 @@
 <title>عاداتي</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{color-scheme:dark}
 html,body{margin:0;height:100%;background:#0f1417;color:#eef1f5;font-family:system-ui,"Noto Sans Arabic",Tahoma,sans-serif;overflow:hidden}
 #app{position:fixed;inset:0;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 28px) 20px 0;overflow-y:auto}
 h1{font-size:28px;margin:0 0 4px}.sub{color:#8d9aa5;font-size:15px}
@@ -26,7 +27,7 @@ h1{font-size:28px;margin:0 0 4px}.sub{color:#8d9aa5;font-size:15px}
 .sp{height:120px;flex:none}
 #sheet{position:fixed;inset:0;background:#0f1417;display:none;flex-direction:column;padding:calc(env(safe-area-inset-top) + 28px) 20px 24px;overflow-y:auto;z-index:5}
 .back{background:none;border:0;color:#8d9aa5;font-size:16px;text-align:start;padding:0 0 16px;font-family:inherit}
-.ring{width:110px;height:110px;border-radius:50%;border:10px solid #3ecf8e;margin:30px auto 18px;display:flex;align-items:center;justify-content:center;font-size:48px;color:#3ecf8e}
+.ring{width:110px;height:110px;flex:none;border-radius:50%;border:10px solid #3ecf8e;margin:30px auto 18px;display:flex;align-items:center;justify-content:center;font-size:48px;color:#3ecf8e}
 .big{font-size:42px;font-weight:700;text-align:center}.c{text-align:center}
 .wk{display:flex;gap:8px;margin:22px 0 6px}.wk b{flex:1;height:44px;border-radius:12px;background:#182027}.wk b.on{background:#3ecf8e}
 .btn{background:#3ecf8e;color:#0f1417;border:0;border-radius:22px;padding:18px;font-size:22px;font-weight:700;margin-top:auto;width:100%;font-family:inherit}
@@ -45,13 +46,17 @@ input::placeholder{color:#5d6b76}
 .pill{display:inline-flex;align-items:center;gap:6px;background:#1f2b33;border-radius:9px;padding:4px 10px;font-size:12px;color:#a9b8c2}
 .pill i{width:8px;height:8px;border-radius:50%;display:block}
 .pill.n{background:none;padding:0;color:#6c7a85}
-.clear{background:none;border:0;color:#8d9aa5;font-size:14px;font-family:inherit;padding:10px;text-align:center;width:100%}
+.pill.n.late{color:#f0b35b}
+.clear{background:none;border:0;color:#8d9aa5;font-size:14px;font-family:inherit;padding:10px;text-align:center;width:100%;margin-bottom:24px}
 .empty{color:#5d6b76;font-size:16px;text-align:center;padding:26px 0}
 .field{color:#8d9aa5;font-size:14px;margin:22px 2px 10px;text-align:start}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chips span{padding:11px 18px;border-radius:13px;background:#182027;color:#8d9aa5;font-size:16px;font-weight:600;border:1px solid #182027;cursor:pointer}
 .chips span.on{color:#0f1417;font-weight:700}
-.hint{color:#5d6b76;font-size:13px;margin-top:12px;text-align:start}
+.hint{color:#5d6b76;font-size:13px;margin-top:12px;text-align:start;line-height:1.5}
+.nbar{background:#182027;border:1px solid #22303a;border-radius:18px;padding:14px 16px;margin:0 0 14px;display:flex;align-items:center;gap:12px;font-size:14px;color:#a9b8c2;line-height:1.45}
+.nbar b{color:#3ecf8e;font-size:15px;flex:none;cursor:pointer}
+input[type=time],input[type=date]{font-size:19px;padding:14px 16px}
 </style></head><body>
 <div id="app"></div><div id="sheet"></div><button class="fab" id="fab">+</button>
 <script>
@@ -71,7 +76,11 @@ const key=d=>{d=d||new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.
 const day=k=>S.log[k]||(S.log[k]={});
 const isDone=(h,k)=>{const v=(S.log[k]||{})[h.id];return h.type==='prayer'?(v||[]).length>=5:!!v};
 const cat=id=>T.cats.find(c=>c.id===id)||{id:'',n:'بدون تصنيف',c:'#6c7a85'};
-const dueLabel=d=>{if(!d)return '';const k=key();if(d===k)return 'النهارده';const t=new Date();t.setDate(t.getDate()+1);if(d===key(t))return 'بكرة';const p=d.split('-');return ar(p[2])+'/'+ar(p[1])};
+const tlabel=v=>{if(!v)return '';const p=v.split(':').map(Number);const ap=p[0]<12?'ص':'م';const hh=p[0]%12||12;return ar(hh)+':'+ar(String(p[1]||0).padStart(2,'0'))+' '+ap};
+const dueLabel=d=>{if(!d)return '';const k=key();if(d===k)return 'النهارده';const t=new Date();t.setDate(t.getDate()+1);if(d===key(t))return 'بكرة';const p=d.split('-').map(Number);return ar(p[2])+'/'+ar(p[1])};
+const dval=d=>{if(!d)return '';const p=d.split('-').map(Number);return p[0]+'-'+String(p[1]).padStart(2,'0')+'-'+String(p[2]).padStart(2,'0')};
+const toKey=v=>{if(!v)return '';const p=v.split('-').map(Number);return p[0]+'-'+p[1]+'-'+p[2]};
+const remTime=t=>{if(!t.due||!t.time)return null;const p=t.due.split('-').map(Number),q=t.time.split(':').map(Number);return new Date(p[0],(p[1]||1)-1,p[2]||1,q[0]||0,q[1]||0).getTime()};
 function streak(h){let n=0,d=new Date();if(!isDone(h,key(d)))d.setDate(d.getDate()-1);while(isDone(h,key(d))){n++;d.setDate(d.getDate()-1)}return n}
 function greet(){const h=new Date().getHours();return h<12?'صباح الخير يا عمر':h<18?'أهلاً يا عمر':'مساء الخير يا عمر'}
 const dnum=d=>{if(!d)return 99999999;const p=String(d).split('-');return (+p[0]||0)*10000+(+p[1]||0)*100+(+p[2]||0)};
@@ -82,6 +91,26 @@ function tasksSorted(){
   if(ad!==bd)return ad-bd;
   return (b.ts||0)-(a.ts||0)})
 }
+/* ---------- notifications ---------- */
+let swReg=null;
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(r=>{swReg=r}).catch(()=>{})}
+function notify(title,body,tag){
+ const o={body:body,icon:'icon.png',badge:'icon.png',dir:'rtl',lang:'ar',tag:tag||title};
+ try{if(swReg&&swReg.showNotification){swReg.showNotification(title,o);return}}catch(e){}
+ try{if(window.Notification&&Notification.permission==='granted')new Notification(title,o)}catch(e){}
+}
+function checkReminders(){
+ const now=Date.now();let changed=false;
+ T.tasks.forEach(t=>{
+  if(t.done||t.notified)return;const rt=remTime(t);if(!rt)return;
+  if(now>=rt&&now-rt<43200000){t.notified=true;changed=true;notify('مهمة مستحقة: '+t.n,cat(t.cat).n+' · '+tlabel(t.time),'task-'+t.id)}
+  else if(now-rt>=43200000){t.notified=true;changed=true}
+ });
+ if(changed){saveT();if(document.getElementById('sheet').style.display!=='flex')render()}
+}
+setInterval(checkReminders,30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkReminders()});
+/* ---------- views ---------- */
 function renderHabits(){
  const k=key(),L=day(k),H=S.habits,dn=H.filter(h=>isDone(h,k)).length;
  let h=`<div class="bar"><i style="width:${H.length?dn/H.length*100:0}%"></i></div><div class="pct">${ar(dn)} من ${ar(H.length)} النهارده</div>`;
@@ -89,13 +118,17 @@ function renderHabits(){
   if(x.type==='prayer'){const v=L[x.id]||[];h+=`<div class="card pc ${isDone(x,k)?'done':''}" data-open="${x.id}"><div class="t">${x.n}</div><div class="s">${ar(v.length)} من ٥ صلوات</div><div class="prayers">${PR.map((p,i)=>`<div class="p ${v.includes(i)?'on':''}" data-p="${i}"><b>${v.includes(i)?'✓':''}</b>${p}</div>`).join('')}</div></div>`}
   else h+=`<div class="card ${isDone(x,k)?'done':''}" data-open="${x.id}"><div class="chk" data-t="${x.id}">${isDone(x,k)?'✓':''}</div><div><div class="t">${x.n}</div><div class="s">${x.sub||''}</div></div></div>`});
  return h}
+function permState(){return ('Notification' in window)?Notification.permission:'unsupported'}
 function renderTasks(){
  const list=tasksSorted().filter(t=>filt==='all'||t.cat===filt),dn=list.filter(t=>t.done).length;
  let h=`<div class="filters"><span class="${filt==='all'?'on':''}" data-f="all">الكل</span>${T.cats.map(c=>`<span class="${filt===c.id?'on':''}" data-f="${c.id}">${esc(c.n)}</span>`).join('')}</div>`;
+ const ps=permState();
+ if(ps==='default')h+='<div class="nbar"><span>فعّل التنبيهات عشان المهمة تنبهك في وقتها</span><b id="nperm">تفعيل</b></div>';
+ if(ps==='denied')h+='<div class="nbar"><span>التنبيهات مقفولة من إعدادات المتصفح. من الإعدادات ← الإشعارات ← عاداتي.</span></div>';
  h+=`<div class="bar"><i style="width:${list.length?dn/list.length*100:0}%"></i></div><div class="pct">${ar(dn)} من ${ar(list.length)} مهام خلصت</div>`;
  if(!list.length)h+='<div class="empty">مفيش مهام هنا</div>';
- list.forEach(t=>{const c=cat(t.cat);
-  h+=`<div class="card ${t.done?'done':''}" data-task="${t.id}"><div class="chk" data-tt="${t.id}">${t.done?'✓':''}</div><div><div class="t">${esc(t.n)}</div><div class="meta"><span class="pill"><i style="background:${c.c}"></i>${esc(c.n)}</span>${t.due?`<span class="pill n">${dueLabel(t.due)}</span>`:''}</div></div></div>`});
+ list.forEach(t=>{const c=cat(t.cat),rt=remTime(t),late=!t.done&&rt&&Date.now()>rt;
+  h+=`<div class="card ${t.done?'done':''}" data-task="${t.id}"><div class="chk" data-tt="${t.id}">${t.done?'✓':''}</div><div><div class="t">${esc(t.n)}</div><div class="meta"><span class="pill"><i style="background:${c.c}"></i>${esc(c.n)}</span>${t.due?`<span class="pill n ${late?'late':''}">${dueLabel(t.due)}${t.time?' · '+tlabel(t.time):''}</span>`:''}</div></div></div>`});
  if(dn)h+='<button class="clear" id="clr">مسح المكتمل</button>';
  return h}
 function render(){
@@ -106,6 +139,7 @@ function render(){
  document.getElementById('app').innerHTML=h}
 document.getElementById('app').onclick=e=>{
  const v=e.target.closest('[data-v]'),f=e.target.closest('[data-f]'),tt=e.target.closest('[data-tt]'),tk=e.target.closest('[data-task]'),k=key(),L=day(k),p=e.target.closest('[data-p]'),t=e.target.closest('[data-t]'),o=e.target.closest('[data-open]');
+ if(e.target.id==='nperm'){if('Notification' in window&&Notification.permission==='default')Notification.requestPermission().then(()=>{render();checkReminders()});return}
  if(v){view=v.dataset.v;filt='all';render();return}
  if(f){filt=f.dataset.f;render();return}
  if(tt){const x=T.tasks.find(a=>a.id===tt.dataset.tt);x.done=!x.done;saveT();render();return}
@@ -123,23 +157,45 @@ function openH(id){
  document.getElementById('bk').onclick=close;
  const d=document.getElementById('dn');if(d)d.onclick=()=>{const L=day(k);L[x.id]=!L[x.id];save();close()};
  const r=document.getElementById('rm');if(r)r.onclick=()=>{S.habits=S.habits.filter(h=>h!==x);save();close()}}
+/* ---------- date / time pickers shared by sheets ---------- */
+function dateChips(cur,setDate){
+ const k=key(),tm=new Date();tm.setDate(tm.getDate()+1);
+ return `<div class="chips" id="dues"><span data-dd="${k}" class="${cur===k?'on':''}" style="${cur===k?'background:#3ecf8e;border-color:#3ecf8e;color:#0f1417':''}">النهارده</span><span data-dd="${key(tm)}" class="${cur===key(tm)?'on':''}" style="${cur===key(tm)?'background:#3ecf8e;border-color:#3ecf8e;color:#0f1417':''}">بكرة</span><span data-dd="pick" class="${cur&&cur!==k&&cur!==key(tm)?'on':''}" style="${cur&&cur!==k&&cur!==key(tm)?'background:#3ecf8e;border-color:#3ecf8e;color:#0f1417':''}">تاريخ</span><span data-dd="" class="${!cur?'on':''}" style="${!cur?'background:#3ecf8e;border-color:#3ecf8e;color:#0f1417':''}">بدون</span></div>`;
+}
+function ics(t){
+ const rt=remTime(t);if(!rt)return;
+ const pad=n=>String(n).padStart(2,'0');
+ const fmt=d=>d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'T'+pad(d.getHours())+pad(d.getMinutes())+'00';
+ const body=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Adaty//Tasks//AR','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:'+t.id+'@adaty','DTSTAMP:'+fmt(new Date()),'DTSTART:'+fmt(new Date(rt)),'DTEND:'+fmt(new Date(rt+1800000)),'SUMMARY:'+t.n,'DESCRIPTION:'+cat(t.cat).n,'BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:'+t.n,'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:'text/calendar;charset=utf-8'}));a.download='task-'+t.id+'.ics';document.body.appendChild(a);a.click();a.remove()}
 function openTask(id){
  const x=T.tasks.find(a=>a.id===id),sh=document.getElementById('sheet');
  function draw(){
-  const c=cat(x.cat);
-  sh.innerHTML=`<button class="back" id="bk">‹ رجوع</button><h1>${esc(x.n)}</h1><div class="meta" style="margin-top:12px"><span class="pill"><i style="background:${c.c}"></i>${esc(c.n)}</span>${x.due?`<span class="pill n">${dueLabel(x.due)}</span>`:''}</div><div class="ring" style="${x.done?'':'border-color:#3a4a56;color:#3a4a56'}">${x.done?'✓':''}</div><div class="big c">${x.done?'خلصت':'لسه مفتوحة'}</div><div class="field">التصنيف</div><div class="chips" id="cats">${T.cats.map(k2=>`<span data-set="${k2.id}" class="${k2.id===x.cat?'on':''}" style="${k2.id===x.cat?'background:'+k2.c+';border-color:'+k2.c+';color:#0f1417':''}">${esc(k2.n)}</span>`).join('')}</div><button class="btn" id="dn">${x.done?'تم ✓ (إلغاء)':'تم ✓'}</button><button class="btn g" id="rm">حذف المهمة</button>`;
+  const c=cat(x.cat),rt=remTime(x),late=!x.done&&rt&&Date.now()>rt;
+  sh.innerHTML=`<button class="back" id="bk">‹ رجوع</button><h1>${esc(x.n)}</h1><div class="meta" style="margin-top:12px"><span class="pill"><i style="background:${c.c}"></i>${esc(c.n)}</span>${x.due?`<span class="pill n ${late?'late':''}">${dueLabel(x.due)}${x.time?' · '+tlabel(x.time):''}</span>`:''}</div><div class="ring" style="${x.done?'':'border-color:#3a4a56;color:#3a4a56'}">${x.done?'✓':''}</div><div class="big c">${x.done?'خلصت':'لسه مفتوحة'}</div><div class="field">التصنيف</div><div class="chips" id="cats">${T.cats.map(k2=>`<span data-set="${k2.id}" class="${k2.id===x.cat?'on':''}" style="${k2.id===x.cat?'background:'+k2.c+';border-color:'+k2.c+';color:#0f1417':''}">${esc(k2.n)}</span>`).join('')}</div><div class="field">الميعاد والتنبيه</div>${dateChips(x.due)}<div id="dpbox"></div>${x.due?`<input type="time" id="tm" value="${x.time||'09:00'}">`:'<div class="hint">من غير تاريخ مفيش تنبيه.</div>'}${x.due?`<div class="hint">التنبيه بيشتغل والتطبيق شغال أو في الخلفية. لو التطبيق مقفول استخدم "أضف للتقويم" تحت عشان يفضل في تليفونك.</div><button class="btn g" id="ics">أضف للتقويم</button>`:''}<button class="btn" id="dn">${x.done?'تم ✓ (إلغاء)':'تم ✓'}</button><button class="btn g" id="rm">حذف المهمة</button>`;
   document.getElementById('bk').onclick=close;
   document.getElementById('dn').onclick=()=>{x.done=!x.done;saveT();draw()};
   document.getElementById('rm').onclick=()=>{T.tasks=T.tasks.filter(a=>a!==x);saveT();close()};
   document.getElementById('cats').onclick=ev=>{const s=ev.target.closest('[data-set]');if(!s)return;x.cat=s.dataset.set;saveT();draw()};
+  document.getElementById('dues').onclick=ev=>{
+   const s=ev.target.closest('[data-dd]');if(!s)return;
+   const v=s.dataset.dd;
+   if(v==='pick'){
+    document.getElementById('dpbox').innerHTML='<input type="date" id="dp" value="'+dval(x.due||key())+'">';
+    const dp=document.getElementById('dp');dp.onchange=()=>{x.due=toKey(dp.value);x.notified=false;saveT();draw()};
+    return}
+   x.due=v;x.notified=false;if(v&&!x.time)x.time='09:00';saveT();draw()};
+  const tm=document.getElementById('tm');
+  if(tm)tm.onchange=()=>{x.time=tm.value||'09:00';x.notified=false;saveT();draw()};
+  const ic=document.getElementById('ics');if(ic)ic.onclick=()=>ics(x);
  }
  draw();sh.style.display='flex';document.getElementById('fab').style.display='none'}
 function openNewTask(){
  const sh=document.getElementById('sheet');
- let cat0=filt!=='all'?filt:(T.cats[0]?T.cats[0].id:''),due0=key();
+ let cat0=filt!=='all'?filt:(T.cats[0]?T.cats[0].id:''),due0=key(),time0='09:00';
  function draw(){
   const nm=document.getElementById('nm');const keep=nm?nm.value:'';
-  sh.innerHTML=`<button class="back" id="bk">‹ رجوع</button><h1>مهمة جديدة</h1><input id="nm" placeholder="اسم المهمة" maxlength="60" value="${esc(keep)}"><div class="field">التصنيف</div><div class="chips" id="cats">${T.cats.map(c=>`<span data-c="${c.id}" class="${c.id===cat0?'on':''}" style="${c.id===cat0?'background:'+c.c+';border-color:'+c.c+';color:#0f1417':''}">${esc(c.n)}</span>`).join('')}<span id="addc" style="background:#182027;color:#8d9aa5">+ تصنيف</span></div><div id="newc"></div><div class="field">الميعاد (اختياري)</div><div class="chips" id="dues"><span data-d="t" class="${due0===key()?'on':''}" style="${due0===key()?'background:#3ecf8e;border-color:#3ecf8e;color:#0f1417':''}">النهارده</span><span data-d="m" class="${due0===key(new Date(Date.now()+864e5))?'on':''}" style="${due0===key(new Date(Date.now()+864e5))?'background:#3ecf8e;border-color:#3ecf8e;color:#0f1417':''}">بكرة</span><span data-d="n" class="${!due0?'on':''}" style="${!due0?'background:#3ecf8e;border-color:#3ecf8e;color:#0f1417':''}">بدون</span></div><button class="btn" id="ok">إضافة</button>`;
+  sh.innerHTML=`<button class="back" id="bk">‹ رجوع</button><h1>مهمة جديدة</h1><input id="nm" placeholder="اسم المهمة" maxlength="60" value="${esc(keep)}"><div class="field">التصنيف</div><div class="chips" id="cats">${T.cats.map(c=>`<span data-c="${c.id}" class="${c.id===cat0?'on':''}" style="${c.id===cat0?'background:'+c.c+';border-color:'+c.c+';color:#0f1417':''}">${esc(c.n)}</span>`).join('')}<span id="addc" style="background:#182027;color:#8d9aa5">+ تصنيف</span></div><div id="newc"></div><div class="field">الميعاد (اختياري)</div>${dateChips(due0)}<div id="dpbox"></div>${due0?`<div class="field" style="margin:14px 2px 6px">وقت التنبيه</div><input type="time" id="tm" value="${time0}">`:''}<button class="btn" id="ok">إضافة</button>`;
   document.getElementById('bk').onclick=close;
   document.getElementById('cats').onclick=ev=>{
    const c=ev.target.closest('[data-c]');
@@ -155,12 +211,19 @@ function openNewTask(){
      saveT();cat0=id;draw()};
    }};
   document.getElementById('dues').onclick=ev=>{
-   const d=ev.target.closest('[data-d]');if(!d)return;
-   due0=d.dataset.d==='t'?key():d.dataset.d==='m'?key(new Date(Date.now()+864e5)):'';
-   draw()};
+   const s=ev.target.closest('[data-dd]');if(!s)return;
+   const v=s.dataset.dd;
+   if(v==='pick'){
+    document.getElementById('dpbox').innerHTML='<input type="date" id="dp" value="'+dval(due0||key())+'">';
+    const dp=document.getElementById('dp');dp.onchange=()=>{due0=toKey(dp.value);draw()};
+    return}
+   due0=v;draw()};
+  const tm=document.getElementById('tm');
+  if(tm)tm.onchange=()=>{time0=tm.value||'09:00'};
   document.getElementById('ok').onclick=()=>{
    const v=document.getElementById('nm').value.trim();if(!v)return;
-   T.tasks.push({id:'t_'+Date.now(),n:v,cat:cat0,due:due0||'',done:false,ts:Date.now()});
+   const tv=document.getElementById('tm');
+   T.tasks.push({id:'t_'+Date.now(),n:v,cat:cat0,due:due0||'',time:due0?((tv&&tv.value)||time0||'09:00'):'',done:false,notified:false,ts:Date.now()});
    saveT();close()};
  }
  draw();sh.style.display='flex';document.getElementById('fab').style.display='none'}
@@ -173,5 +236,5 @@ document.getElementById('fab').onclick=()=>{
  document.getElementById('bk').onclick=close;
  document.getElementById('ok').onclick=()=>{const v=document.getElementById('nm').value.trim();if(!v)return;S.habits.push({id:'c_'+Date.now(),n:v,type:'check'});save();close()}};
 render();
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&document.getElementById('sheet').style.display!=='flex')render()});
+checkReminders();
 </script></body></html>
