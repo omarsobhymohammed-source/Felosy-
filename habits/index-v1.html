@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0f1417">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<title>عاداتي</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#0f1417;color:#eef1f5;font-family:system-ui,"Noto Sans Arabic",Tahoma,sans-serif;overflow:hidden}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 28px) 20px 0;overflow-y:auto}
+h1{font-size:28px;margin:0 0 4px}.sub{color:#8d9aa5;font-size:15px}
+.bar{height:10px;background:#1d262c;border-radius:6px;margin:20px 0 8px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#3ecf8e;border-radius:6px;transition:width .3s}
+.pct{color:#8d9aa5;font-size:14px;margin-bottom:18px}
+.card{background:#182027;border-radius:22px;padding:16px 18px;margin-bottom:12px;display:flex;align-items:center;gap:14px;cursor:pointer}
+.chk{width:36px;height:36px;border-radius:50%;border:3px solid #3a4a56;flex:none;display:flex;align-items:center;justify-content:center;font-size:20px;color:#0f1417;font-weight:700}
+.done .chk{background:#3ecf8e;border-color:#3ecf8e}.done .t{color:#6c7a85}
+.t{font-size:20px;font-weight:600}.s{font-size:13px;color:#8d9aa5;margin-top:2px}
+.prayers{display:flex;gap:6px;margin-top:10px}
+.p{flex:1;text-align:center;font-size:12px;color:#8d9aa5}
+.p b{display:flex;width:100%;aspect-ratio:1;max-width:46px;margin:0 auto 4px;border-radius:50%;border:3px solid #3a4a56;align-items:center;justify-content:center;color:#0f1417;font-size:18px}
+.p.on b{background:#3ecf8e;border-color:#3ecf8e}.p.on{color:#eef1f5}
+.pc{display:block;cursor:default}
+.fab{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 24px);left:50%;margin-left:-34px;width:68px;height:68px;border-radius:50%;background:#3ecf8e;color:#0f1417;font-size:42px;border:0;line-height:66px;padding:0}
+.sp{height:120px;flex:none}
+#sheet{position:fixed;inset:0;background:#0f1417;display:none;flex-direction:column;padding:calc(env(safe-area-inset-top) + 28px) 20px 24px;overflow-y:auto;z-index:5}
+.back{background:none;border:0;color:#8d9aa5;font-size:16px;text-align:start;padding:0 0 16px;font-family:inherit}
+.ring{width:110px;height:110px;border-radius:50%;border:10px solid #3ecf8e;margin:30px auto 18px}
+.big{font-size:42px;font-weight:700;text-align:center}.c{text-align:center}
+.wk{display:flex;gap:8px;margin:22px 0 6px}.wk b{flex:1;height:44px;border-radius:12px;background:#182027}.wk b.on{background:#3ecf8e}
+.btn{background:#3ecf8e;color:#0f1417;border:0;border-radius:22px;padding:18px;font-size:22px;font-weight:700;margin-top:auto;width:100%;font-family:inherit}
+.btn.g{background:#182027;color:#eef1f5;margin-top:12px}
+input{width:100%;background:#182027;border:0;border-radius:18px;padding:16px;color:#eef1f5;font-size:20px;font-family:inherit;margin-top:14px}
+.cnt{display:flex;align-items:center;justify-content:center;gap:24px;margin:26px 0}
+.cnt button{width:60px;height:60px;border-radius:50%;border:0;background:#182027;color:#eef1f5;font-size:30px}
+</style></head><body>
+<div id="app"></div><div id="sheet"></div><button class="fab" id="fab">+</button>
+<script>
+const K='habits_v1';
+const PR=['الفجر','الظهر','العصر','المغرب','العشاء'];
+const def=[{id:'pray',n:'الصلاة',type:'prayer'},{id:'quran',n:'القرآن',type:'check',sub:'ورد النهارده'},{id:'de',n:'مذاكرة الألماني',type:'check',sub:'٣٠ دقيقة'},{id:'book',n:'قراءة كتاب',type:'check',sub:'١٠ صفحات'}];
+let S=JSON.parse(localStorage.getItem(K)||'null')||{habits:def,log:{}};
+const save=()=>localStorage.setItem(K,JSON.stringify(S));
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const key=d=>{d=d||new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const day=k=>S.log[k]||(S.log[k]={});
+const isDone=(h,k)=>{const v=(S.log[k]||{})[h.id];return h.type==='prayer'?(v||[]).length>=5:!!v};
+function streak(h){let n=0,d=new Date();if(!isDone(h,key(d)))d.setDate(d.getDate()-1);while(isDone(h,key(d))){n++;d.setDate(d.getDate()-1)}return n}
+function greet(){const h=new Date().getHours();return h<12?'صباح الخير يا عمر':h<18?'أهلاً يا عمر':'مساء الخير يا عمر'}
+function render(){
+ const k=key(),L=day(k),H=S.habits,dn=H.filter(h=>isDone(h,k)).length;
+ const dt=new Date().toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'});
+ let h=`<h1>${greet()}</h1><div class="sub">${dt}</div><div class="bar"><i style="width:${H.length?dn/H.length*100:0}%"></i></div><div class="pct">${ar(dn)} من ${ar(H.length)} النهارده</div>`;
+ H.forEach(x=>{
+  if(x.type==='prayer'){const v=L[x.id]||[];h+=`<div class="card pc ${isDone(x,k)?'done':''}" data-open="${x.id}"><div class="t">${x.n}</div><div class="s">${ar(v.length)} من ٥ صلوات</div><div class="prayers">${PR.map((p,i)=>`<div class="p ${v.includes(i)?'on':''}" data-p="${i}"><b>${v.includes(i)?'✓':''}</b>${p}</div>`).join('')}</div></div>`}
+  else h+=`<div class="card ${isDone(x,k)?'done':''}" data-open="${x.id}"><div class="chk" data-t="${x.id}">${isDone(x,k)?'✓':''}</div><div><div class="t">${x.n}</div><div class="s">${x.sub||''}</div></div></div>`});
+ h+='<div class="sp"></div>';document.getElementById('app').innerHTML=h}
+document.getElementById('app').onclick=e=>{
+ const k=key(),L=day(k),p=e.target.closest('[data-p]'),t=e.target.closest('[data-t]'),o=e.target.closest('[data-open]');
+ if(p){const i=+p.dataset.p,v=L.pray||(L.pray=[]);const j=v.indexOf(i);j<0?v.push(i):v.splice(j,1);save();render();return}
+ if(t){L[t.dataset.t]=!L[t.dataset.t];save();render();return}
+ if(o)openH(o.dataset.open)};
+function openH(id){
+ const x=S.habits.find(h=>h.id===id),k=key(),sh=document.getElementById('sheet');
+ let wk='';for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);wk+=`<b class="${isDone(x,key(d))?'on':''}"></b>`}
+ const prayer=x.type==='prayer';
+ sh.innerHTML=`<button class="back" id="bk">‹ رجوع</button><h1>${x.n}</h1><div class="sub">${x.sub||'٥ صلوات كل يوم'}</div><div class="ring"></div><div class="big">${ar(streak(x))} يوم</div><div class="c sub">متتالية</div><div class="wk">${wk}</div><div class="c sub" style="font-size:13px">آخر ٧ أيام</div>${prayer?'':`<button class="btn" id="dn">${isDone(x,k)?'تم ✓ (إلغاء)':'تم ✓'}</button>`}${x.id.startsWith('c_')?'<button class="btn g" id="rm">حذف العادة</button>':''}`;
+ sh.style.display='flex';document.getElementById('fab').style.display='none';
+ document.getElementById('bk').onclick=close;
+ const d=document.getElementById('dn');if(d)d.onclick=()=>{const L=day(k);L[x.id]=!L[x.id];save();close()};
+ const r=document.getElementById('rm');if(r)r.onclick=()=>{S.habits=S.habits.filter(h=>h!==x);save();close()}}
+function close(){document.getElementById('sheet').style.display='none';document.getElementById('fab').style.display='';render()}
+document.getElementById('fab').onclick=()=>{
+ const sh=document.getElementById('sheet');
+ sh.innerHTML=`<button class="back" id="bk">‹ رجوع</button><h1>عادة جديدة</h1><input id="nm" placeholder="اسم العادة" maxlength="30"><button class="btn" id="ok">إضافة</button>`;
+ sh.style.display='flex';document.getElementById('fab').style.display='none';
+ document.getElementById('bk').onclick=close;
+ document.getElementById('ok').onclick=()=>{const v=document.getElementById('nm').value.trim();if(!v)return;S.habits.push({id:'c_'+Date.now(),n:v,type:'check'});save();close()}};
+render();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&document.getElementById('sheet').style.display!=='flex')render()});
+</script></body></html>
