@@ -126,7 +126,7 @@ select{appearance:none}
 </nav>
 <div id="sheet"></div>
 <script>
-const BUILD='6',BUILT='٩ ديسمبر ٢٠٢٦';
+const BUILD='7',BUILT='٩ ديسمبر ٢٠٢٦';
 const K='habits_v1',TK='tasks_v1',PK='plan_v1',ST='set_v1';
 const PR=['الفجر','الظهر','العصر','المغرب','العشاء'];
 const SH=[{id:'morning',n:'صباحي',c:'#E9B949'},{id:'after',n:'أفتر',c:'#2FBF8F'},{id:'long',n:'لونج',c:'#6FA8FF'},{id:'night',n:'ليلي',c:'#B79BFF'}];
@@ -147,6 +147,7 @@ const save=()=>localStorage.setItem(K,JSON.stringify(S));
 const saveT=()=>localStorage.setItem(TK,JSON.stringify(T));
 const saveP=()=>localStorage.setItem(PK,JSON.stringify(P));
 const saveSet=()=>localStorage.setItem(ST,JSON.stringify(SET));
+const pluralDays=n=>n===1?'يوم':n===2?'يومين':ar(n)+' أيام';
 const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const hexA=(h,a)=>{const n=String(h).replace('#','');const r=parseInt(n.slice(0,2),16)||0,g=parseInt(n.slice(2,4),16)||0,b=parseInt(n.slice(4,6),16)||0;return 'rgba('+r+','+g+','+b+','+a+')'};
@@ -404,7 +405,7 @@ function openH(id){
  sh.innerHTML='<button class="back" id="bk">‹ رجوع</button>'
   +'<div class="hd"><h1>'+esc(x.n)+'</h1><div class="date">'+esc(x.sub||(prayer?'٥ صلوات كل يوم':''))+'</div></div>'
   +'<div class="ring" style="'+(isDone(x,k)?'':'border-color:var(--line);color:var(--muted)')+'">'+(isDone(x,k)?'✓':'')+'</div>'
-  +'<div class="big">'+ar(st)+' يوم</div>'
+  +'<div class="big">'+pluralDays(st)+'</div>'
   +'<div class="c s">'+(st?'متتالية':'لسه مفيش متتالية')+'</div>'
   +(st===0&&bs>0?'<div class="c s" style="color:var(--muted);margin-top:8px">ابدأ من جديد، مفيش مشكلة</div>':'')
   +'<div class="wk">'+wk+'</div>'
