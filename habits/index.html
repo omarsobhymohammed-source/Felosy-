@@ -92,6 +92,7 @@ input[type=time],input[type=date]{font-size:15px;padding:14px 15px}
 </nav>
 <div id="sheet"></div>
 <script>
+const BUILD='4',BUILT='٩ ديسمبر ٢٠٢٦';
 const K='habits_v1',TK='tasks_v1';
 const PR=['الفجر','الظهر','العصر','المغرب','العشاء'];
 const def=[{id:'pray',n:'الصلاة',type:'prayer'},{id:'quran',n:'القرآن',type:'check',sub:'ورد النهارده'},{id:'de',n:'مذاكرة الألماني',type:'check',sub:'٣٠ دقيقة'},{id:'book',n:'قراءة كتاب',type:'check',sub:'١٠ صفحات'}];
@@ -129,7 +130,24 @@ function tasksSorted(){
   return (b.ts||0)-(a.ts||0)})
 }
 /* ---------- notifications ---------- */
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+let swReg=null,UP=false,reloading=false;
+function showUp(){if(UP)return;UP=true;if(document.getElementById('sheet').style.display!=='flex')render()}
+function checkUpdate(){if(!swReg)return;swReg.update().catch(()=>{});if(swReg.waiting&&navigator.serviceWorker.controller)showUp()}
+if('serviceWorker' in navigator){
+ navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{
+  swReg=r;
+  const watch=()=>{if(r.waiting&&navigator.serviceWorker.controller)showUp()};
+  watch();
+  r.addEventListener('updatefound',()=>{
+   const nw=r.installing;if(!nw)return;
+   nw.addEventListener('statechange',()=>{if(nw.state==='installed'&&navigator.serviceWorker.controller)showUp()});
+  });
+  setTimeout(checkUpdate,1500);
+ }).catch(()=>{});
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)location.reload()});
+ window.addEventListener('focus',checkUpdate);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
+}
 function notify(title,body,tag){
  const o={body:body,icon:'icon.png',badge:'icon.png',dir:'rtl',lang:'ar',tag:tag||title};
  const fb=()=>{try{if(window.Notification&&Notification.permission==='granted')new Notification(title,o)}catch(e){}};
@@ -187,8 +205,9 @@ function render(){
  const dt=new Date().toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'});
  let h='<div class="hd"><h1>'+greet()+'</h1><div class="date">'+dt+'</div></div>'
   +'<div class="tabs"><button class="tab '+(view==='habits'?'on':'')+'" data-v="habits">العادات</button><button class="tab '+(view==='tasks'?'on':'')+'" data-v="tasks">المهام</button></div>';
+ if(UP)h+='<div class="nbar"><span>في نسخة جديدة من التطبيق</span><b id="upd">تحديث</b></div>';
  h+=view==='habits'?renderHabits():renderTasks();
- h+='<div class="foot">المهام منفصلة عن العادات<br>كل حاجة محفوظة على تليفونك · بدون حسابات ولا إنترنت</div>';
+ h+='<div class="foot">المهام منفصلة عن العادات<br>كل حاجة محفوظة على تليفونك · بدون حسابات ولا إنترنت<br><span style="opacity:.7">الإصدار '+ar(BUILD)+' · '+BUILT+'</span></div>';
  document.getElementById('app').innerHTML=h;
  const nv=document.getElementById('nav');
  Array.prototype.forEach.call(nv.querySelectorAll('[data-nav]'),b=>{
@@ -198,6 +217,7 @@ function render(){
 }
 document.getElementById('app').onclick=e=>{
  const v=e.target.closest('[data-v]'),f=e.target.closest('[data-f]'),tt=e.target.closest('[data-tt]'),tk=e.target.closest('[data-task]'),p=e.target.closest('[data-p]'),t=e.target.closest('[data-t]'),o=e.target.closest('[data-open]');
+ if(e.target.id==='upd'){reloading=true;if(swReg&&swReg.waiting){swReg.waiting.postMessage({type:'SKIP_WAITING'})}else{location.reload()}return}
  if(e.target.id==='nperm'){if('Notification' in window&&Notification.permission==='default')Notification.requestPermission().then(()=>{render();checkReminders()});return}
  if(v){filt='all';push({t:v.getAttribute('data-v')});return}
  if(f){filt=f.getAttribute('data-f');render();return}
