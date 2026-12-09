@@ -96,8 +96,10 @@ let swReg=null;
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(r=>{swReg=r}).catch(()=>{})}
 function notify(title,body,tag){
  const o={body:body,icon:'icon.png',badge:'icon.png',dir:'rtl',lang:'ar',tag:tag||title};
- try{if(swReg&&swReg.showNotification){swReg.showNotification(title,o);return}}catch(e){}
- try{if(window.Notification&&Notification.permission==='granted')new Notification(title,o)}catch(e){}
+ const fb=()=>{try{if(window.Notification&&Notification.permission==='granted')new Notification(title,o)}catch(e){}};
+ if('serviceWorker' in navigator&&navigator.serviceWorker.ready){
+  navigator.serviceWorker.ready.then(r=>{try{r.showNotification(title,o)}catch(e){fb()}}).catch(fb);return}
+ fb();
 }
 function checkReminders(){
  const now=Date.now();let changed=false;
