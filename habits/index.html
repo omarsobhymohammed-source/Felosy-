@@ -64,7 +64,7 @@ h1{font-size:26px;font-weight:600;margin:0;letter-spacing:-.2px;color:var(--text
 /* sheet */
 #sheet{position:fixed;inset:0;background:var(--bg);display:none;flex-direction:column;padding:calc(env(safe-area-inset-top) + 22px) 18px calc(env(safe-area-inset-bottom) + 26px);overflow-y:auto;-webkit-overflow-scrolling:touch;z-index:6}
 .back{background:none;border:0;color:var(--muted);font-family:inherit;font-size:14px;text-align:start;padding:0 0 14px;cursor:pointer}
-.ring{width:104px;height:104px;flex:none;border-radius:50%;border:8px solid var(--mint);margin:26px auto 14px;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:600;color:var(--mint)}
+.ring{width:104px;height:104px;flex:none;border-radius:50%;border:8px solid var(--mint);margin:26px auto 14px;display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:600;color:var(--mint)}
 .big{font-size:30px;font-weight:600;text-align:center;color:var(--text)}
 .c{text-align:center}
 .wk{display:flex;gap:7px;margin:22px 0 7px}
@@ -223,7 +223,7 @@ function openH(id){
  let wk='';for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);wk+='<b class="'+(isDone(x,key(d))?'on':'')+'"></b>'}
  sh.innerHTML='<button class="back" id="bk">‹ رجوع</button>'
   +'<div class="hd"><h1>'+esc(x.n)+'</h1><div class="date">'+esc(x.sub||(prayer?'٥ صلوات كل يوم':''))+'</div></div>'
-  +'<div class="ring">'+ar(streak(x))+'</div>'
+  +'<div class="ring" style="'+(isDone(x,k)?'':'border-color:var(--line);color:var(--muted)')+'">'+(isDone(x,k)?'✓':'')+'</div>'
   +'<div class="big">'+ar(streak(x))+' يوم</div>'
   +'<div class="c s">متتالية</div>'
   +'<div class="wk">'+wk+'</div>'
