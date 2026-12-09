@@ -1,5 +1,5 @@
 /* عاداتي — service worker: network-first shell, cache fallback offline, update notices, notification actions */
-const V='7';
+const V='8';
 const CACHE='adaty-v'+V;
 const SHELL=['./','./index.html','./manifest.json','./fonts.css','./icon.png','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png','./fonts/plex-arabic-400.woff2','./fonts/plex-arabic-500.woff2','./fonts/plex-arabic-600.woff2','./fonts/plex-latin-400.woff2','./fonts/plex-latin-500.woff2','./fonts/plex-latin-600.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).catch(()=>{}))});

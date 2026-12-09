@@ -126,7 +126,7 @@ select{appearance:none}
 </nav>
 <div id="sheet"></div>
 <script>
-const BUILD='7',BUILT='٩ ديسمبر ٢٠٢٦';
+const BUILD='8',BUILT='٩ ديسمبر ٢٠٢٦';
 const K='habits_v1',TK='tasks_v1',PK='plan_v1',ST='set_v1';
 const PR=['الفجر','الظهر','العصر','المغرب','العشاء'];
 const SH=[{id:'morning',n:'صباحي',c:'#E9B949'},{id:'after',n:'أفتر',c:'#2FBF8F'},{id:'long',n:'لونج',c:'#6FA8FF'},{id:'night',n:'ليلي',c:'#B79BFF'}];
@@ -409,7 +409,7 @@ function openH(id){
   +'<div class="c s">'+(st?'متتالية':'لسه مفيش متتالية')+'</div>'
   +(st===0&&bs>0?'<div class="c s" style="color:var(--muted);margin-top:8px">ابدأ من جديد، مفيش مشكلة</div>':'')
   +'<div class="wk">'+wk+'</div>'
-  +'<div class="c s" style="font-size:12px">آخر ٧ أيام · أطول متتالية: '+ar(bs)+' يوم</div>'
+  +'<div class="c s" style="font-size:12px">آخر ٧ أيام · أطول متتالية: '+pluralDays(bs)+'</div>'
   +'<div class="field">الشيفتات</div>'+shiftChips(x.shifts||[])
   +'<div class="field">تذكير (اختياري)</div>'
   +'<input type="time" id="hrem" value="'+(x.rem||'')+'">'
