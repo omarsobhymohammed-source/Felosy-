@@ -199,23 +199,23 @@ function render(){
 document.getElementById('app').onclick=e=>{
  const v=e.target.closest('[data-v]'),f=e.target.closest('[data-f]'),tt=e.target.closest('[data-tt]'),tk=e.target.closest('[data-task]'),p=e.target.closest('[data-p]'),t=e.target.closest('[data-t]'),o=e.target.closest('[data-open]');
  if(e.target.id==='nperm'){if('Notification' in window&&Notification.permission==='default')Notification.requestPermission().then(()=>{render();checkReminders()});return}
- if(v){view=v.getAttribute('data-v');filt='all';render();document.getElementById('app').scrollTop=0;return}
+ if(v){filt='all';push({t:v.getAttribute('data-v')});return}
  if(f){filt=f.getAttribute('data-f');render();return}
  if(tt){const x=T.tasks.find(a=>a.id===tt.getAttribute('data-tt'));x.done=!x.done;saveT();render();return}
  if(e.target.id==='clr'){T.tasks=T.tasks.filter(a=>!a.done);saveT();render();return}
- if(tk){openTask(tk.getAttribute('data-task'));return}
+ if(tk){push({t:'task',id:tk.getAttribute('data-task')});return}
  if(p){const L=day(key()),hid=p.getAttribute('data-h'),i=+p.getAttribute('data-p'),v2=L[hid]||(L[hid]=[]);const j=v2.indexOf(i);j<0?v2.push(i):v2.splice(j,1);save();render();return}
  if(t){const L=day(key());L[t.getAttribute('data-t')]=!L[t.getAttribute('data-t')];save();render();return}
- if(o)openH(o.getAttribute('data-open'));
+ if(o)push({t:'habit',id:o.getAttribute('data-open')});
 };
 document.getElementById('nav').onclick=e=>{
  const b=e.target.closest('[data-nav]');if(!b)return;
  const n=b.getAttribute('data-nav');
- if(n==='habits'){view='habits';filt='all';render();document.getElementById('app').scrollTop=0;return}
- if(n==='tasks'){view='tasks';filt='all';render();document.getElementById('app').scrollTop=0;return}
- if(n==='add'){view==='tasks'?openNewTask():openNewHabit();return}
- if(n==='pray'){const x=S.habits.find(h=>h.type==='prayer');if(x)openH(x.id);return}
- if(n==='quran'){const x=S.habits.find(h=>h.id==='quran')||S.habits.find(h=>h.type!=='prayer');if(x)openH(x.id);return}
+ if(n==='habits'){push({t:'habits'});return}
+ if(n==='tasks'){push({t:'tasks'});return}
+ if(n==='add'){push({t:(view==='tasks'?'newtask':'newhabit')});return}
+ if(n==='pray'){const x=S.habits.find(h=>h.type==='prayer');if(x)push({t:'habit',id:x.id});return}
+ if(n==='quran'){const x=S.habits.find(h=>h.id==='quran')||S.habits.find(h=>h.type!=='prayer');if(x)push({t:'habit',id:x.id});return}
 };
 function openH(id){
  const x=S.habits.find(h=>h.id===id);if(!x)return;
@@ -231,7 +231,7 @@ function openH(id){
   +(prayer?'':'<button class="btn mint" id="dn">'+(isDone(x,k)?'تم ✓ (إلغاء)':'تم ✓')+'</button>')
   +(String(x.id).indexOf('c_')===0?'<button class="btn card" id="rm">حذف العادة</button>':'');
  sh.style.display='flex';document.getElementById('nav').style.display='none';
- document.getElementById('bk').onclick=close;
+ document.getElementById('bk').onclick=goBack;
  const d=document.getElementById('dn');if(d)d.onclick=()=>{const L=day(key());L[x.id]=!L[x.id];save();close()};
  const r=document.getElementById('rm');if(r)r.onclick=()=>{S.habits=S.habits.filter(h=>h!==x);save();close()};
 }
@@ -266,7 +266,7 @@ function openTask(id){
    +(x.due?'<div class="hint">التنبيه بيشتغل والتطبيق شغال أو في الخلفية. لو التطبيق مقفول استخدم "أضف للتقويم" تحت عشان يفضل في تليفونك.</div><button class="btn card" id="ics">أضف للتقويم</button>':'')
    +'<button class="btn mint" id="dn">'+(x.done?'تم ✓ (إلغاء)':'تم ✓')+'</button>'
    +'<button class="btn card" id="rm">حذف المهمة</button>';
-  document.getElementById('bk').onclick=close;
+  document.getElementById('bk').onclick=goBack;
   document.getElementById('dn').onclick=()=>{x.done=!x.done;saveT();draw()};
   document.getElementById('rm').onclick=()=>{T.tasks=T.tasks.filter(a=>a!==x);saveT();close()};
   document.getElementById('cats').onclick=ev=>{const s=ev.target.closest('[data-set]');if(!s)return;x.cat=s.getAttribute('data-set');saveT();draw()};
@@ -298,7 +298,7 @@ function openNewTask(){
    +'<div class="field">الميعاد (اختياري)</div>'+dateChips(due0)+'<div id="dpbox"></div>'
    +(due0?'<div class="field" style="margin:18px 2px 10px">وقت التنبيه</div><input type="time" id="tm" value="'+time0+'">':'')
    +'<button class="btn" id="ok">إضافة</button>';
-  document.getElementById('bk').onclick=close;
+  document.getElementById('bk').onclick=goBack;
   document.getElementById('cats').onclick=ev=>{
    const c=ev.target.closest('[data-c]');
    if(c){cat0=c.getAttribute('data-c');draw();return}
@@ -337,10 +337,33 @@ function openNewHabit(){
   +'<div class="field">اسم العادة</div><input id="nm" placeholder="اسم العادة" maxlength="30">'
   +'<button class="btn" id="ok">إضافة</button>';
  sh.style.display='flex';document.getElementById('nav').style.display='none';
- document.getElementById('bk').onclick=close;
+ document.getElementById('bk').onclick=goBack;
  document.getElementById('ok').onclick=()=>{const v=document.getElementById('nm').value.trim();if(!v)return;S.habits.push({id:'c_'+Date.now(),n:v,type:'check'});save();close()};
 }
-function close(){document.getElementById('sheet').style.display='none';document.getElementById('nav').style.display='';render()}
-render();
+function closeSheetOnly(){document.getElementById('sheet').style.display='none';document.getElementById('nav').style.display=''}
+function close(){if(document.getElementById('sheet').style.display==='flex'){goBack()}else{closeSheetOnly();render()}}
+/* ---------- in-app history so the phone back button walks screens ---------- */
+const curState=()=>history.state&&history.state.t?history.state:{t:'habits'};
+const sameState=(a,b)=>a&&b&&a.t===b.t&&String(a.id||'')===String(b.id||'');
+function push(st){if(sameState(curState(),st))return;history.pushState(st,'');apply(st)}
+function goBack(){history.back()}
+function apply(st){
+ st=st&&st.t?st:{t:'habits'};
+ if(st.t==='habit'){
+  const x=S.habits.find(h=>h.id===st.id);
+  if(!x){history.replaceState({t:'habits'},'');view='habits';closeSheetOnly();render();return}
+  view='habits';render();openH(st.id);return}
+ if(st.t==='newhabit'){view='habits';render();openNewHabit();return}
+ if(st.t==='task'){
+  const x=T.tasks.find(a=>a.id===st.id);
+  if(!x){history.replaceState({t:'tasks'},'');view='tasks';closeSheetOnly();render();return}
+  view='tasks';render();openTask(st.id);return}
+ if(st.t==='newtask'){view='tasks';render();openNewTask();return}
+ view=(st.t==='tasks')?'tasks':'habits';
+ closeSheetOnly();render();
+}
+window.addEventListener('popstate',()=>apply(history.state));
+if(!history.state||!history.state.t)history.replaceState({t:'habits'},'');
+apply(history.state);
 checkReminders();
 </script></body></html>
